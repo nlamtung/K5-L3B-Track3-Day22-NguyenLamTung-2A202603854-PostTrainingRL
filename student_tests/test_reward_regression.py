@@ -27,9 +27,19 @@ CASES = [
     ("Đáp số: 12", "12", True),
     ("Đáp số: 99\nĐáp số: 12", "12", False),
     ("Đáp số:  12", "12", False),
+    ("Đáp số: 50 + 75 = 125", "125", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Viết cả phép tính trên dòng nhãn Đáp số (inline arithmetic expression): "
+        "weak_verifier chỉ lấy số nguyên cuối cùng (125) nên chấm 1.0 dù vi phạm hợp đồng C1 "
+        "vì sau nhãn 'Đáp số: ' không phải đúng một số nguyên chuẩn."
+    ),
+    "text": "Đáp số: 50 + 75 = 125",
+    "answer": "125",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
